@@ -1,0 +1,66 @@
+---
+import logoFooter from "@assets/logo-footer.png";
+---
+
+<footer
+    class="w-full bg-slate-900 text-white py-10 px-4 md:px-10 border-t border-slate-800"
+>
+    <div
+        class="layout-content-container flex flex-col md:flex-row items-center justify-between max-w-[960px] w-full mx-auto gap-8"
+    >
+        <div class="flex flex-col items-center gap-4">
+            <img
+                src={logoFooter.src}
+                alt="Haciendas Chiloé"
+                class="w-[225px] mb-2"
+            />
+            <p class="text-slate-400 text-center text-sm max-w-xs">
+                Construyendo el futuro del archipiélago respetando su pasado.
+            </p>
+        </div>
+        <div class="flex gap-8 flex-wrap">
+            <div class="flex flex-col gap-2">
+                <h3 class="font-bold text-sm text-slate-300 uppercase">
+                    Servicios
+                </h3>
+                <a class="text-slate-400 hover:text-primary text-sm" href="#"
+                    >Residencial</a
+                >
+                <a class="text-slate-400 hover:text-primary text-sm" href="#"
+                    >Comercial</a
+                >
+                <a class="text-slate-400 hover:text-primary text-sm" href="#"
+                    >Cabañas</a
+                >
+            </div>
+            <div class="flex flex-col gap-2">
+                <h3 class="font-bold text-sm text-slate-300 uppercase">
+                    Empresa
+                </h3>
+                <a class="text-slate-400 hover:text-primary text-sm" href="#"
+                    >Nosotros</a
+                >
+                <a class="text-slate-400 hover:text-primary text-sm" href="#"
+                    >Proyectos</a
+                >
+                <a class="text-slate-400 hover:text-primary text-sm" href="#"
+                    >Contacto</a
+                >
+            </div>
+            <div class="flex flex-col gap-2">
+                <h3 class="font-bold text-sm text-slate-300 uppercase">
+                    Redes Sociales
+                </h3>
+                <a class="text-slate-400 hover:text-primary text-sm" href="#"
+                    >Instagram</a
+                >
+                <a class="text-slate-400 hover:text-primary text-sm" href="#"
+                    >Facebook</a
+                >
+            </div>
+        </div>
+    </div>
+    <div class="text-center text-slate-600 text-xs mt-10">
+        © 2026 Constructora Haciendas Chiloé. Todos los derechos reservados.
+    </div>
+</footer>

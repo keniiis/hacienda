@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+    /* Definimos los colores aquí en lugar del archivo JS */
+    --color-primary: #11d483;
+    --color-background-light: #f6f8f7;
+    --color-background-dark: #10221a;
+    --color-surface-light: #ffffff;
+    --color-surface-dark: #183226;
+
+    --font-display: 'Inter', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}

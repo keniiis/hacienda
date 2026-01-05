@@ -1,0 +1,112 @@
+---
+import testimonial1 from "@assets/testimonial1.png";
+import testimonial2 from "@assets/testimonial2.png";
+---
+
+<div
+    class="w-full py-16 px-4 md:px-10 flex justify-center bg-background-light dark:bg-surface-dark"
+    id="testimonials"
+>
+    <div
+        class="layout-content-container flex flex-col max-w-[960px] w-full gap-12"
+    >
+        <h2
+            class="text-slate-900 dark:text-white text-3xl font-bold text-center"
+        >
+            Vecinos Que Confían en Nosotros
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div
+                class="bg-surface-light dark:bg-background-dark p-8 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm"
+            >
+                <div class="flex gap-1 text-yellow-400 mb-4">
+                    <span class="material-symbols-outlined fill-current"
+                        >star</span
+                    >
+                    <span class="material-symbols-outlined fill-current"
+                        >star</span
+                    >
+                    <span class="material-symbols-outlined fill-current"
+                        >star</span
+                    >
+                    <span class="material-symbols-outlined fill-current"
+                        >star</span
+                    >
+                    <span class="material-symbols-outlined fill-current"
+                        >star</span
+                    >
+                </div>
+                <p class="text-slate-700 dark:text-slate-300 italic mb-6">
+                    "Nos preocupaba construir en una zona tan remota de Castro,
+                    pero el equipo se encargó de todo. La casa se mantiene
+                    cálida incluso en las peores tormentas."
+                </p>
+                <div class="flex items-center gap-4">
+                    <div
+                        class="size-10 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"
+                    >
+                        <img
+                            alt="Retrato de cliente feliz"
+                            class="w-full h-full object-cover"
+                            src={testimonial1.src}
+                        />
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 dark:text-white">
+                            Roberto Muñoz
+                        </h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">
+                            Castro, Chiloé
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="bg-surface-light dark:bg-background-dark p-8 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm"
+            >
+                <div class="flex gap-1 text-yellow-400 mb-4">
+                    <span class="material-symbols-outlined fill-current"
+                        >star</span
+                    >
+                    <span class="material-symbols-outlined fill-current"
+                        >star</span
+                    >
+                    <span class="material-symbols-outlined fill-current"
+                        >star</span
+                    >
+                    <span class="material-symbols-outlined fill-current"
+                        >star</span
+                    >
+                    <span class="material-symbols-outlined fill-current"
+                        >star</span
+                    >
+                </div>
+                <p class="text-slate-700 dark:text-slate-300 italic mb-6">
+                    "El cronograma fue exactamente como prometieron. Ver llegar
+                    los paneles y la casa levantarse en unas pocas semanas fue
+                    increíble. Altamente recomendado."
+                </p>
+                <div class="flex items-center gap-4">
+                    <div
+                        class="size-10 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"
+                    >
+                        <img
+                            alt="Retrato de cliente feliz"
+                            class="w-full h-full object-cover"
+                            src={testimonial2.src}
+                        />
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 dark:text-white">
+                            Maria Elena Ruiz
+                        </h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">
+                            Ancud, Chiloé
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

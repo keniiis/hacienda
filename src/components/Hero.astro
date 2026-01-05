@@ -1,0 +1,60 @@
+---
+import heroImage from "@assets/hero_zoomed.png";
+import whatsappIcon from "@assets/whatsapp.png";
+---
+
+<div
+    class="relative w-full min-h-[900px] flex items-center justify-center overflow-hidden"
+>
+    <!-- Optimized Background Image with LCP priority -->
+    <img
+        src={heroImage.src}
+        alt="Hacienda Chiloé Hero Background"
+        class="absolute inset-0 w-full h-full object-cover object-[50%_35%] -z-20"
+        loading="eager"
+        fetchpriority="high"
+    />
+
+    <!-- Dark Gradient Overlay -->
+    <div
+        class="absolute inset-0 bg-linear-to-b from-black/40 to-black/60 -z-10 bg-blend-multiply"
+    >
+    </div>
+
+    <div
+        class="layout-content-container relative z-10 flex flex-col max-w-[960px] w-full px-4 md:px-10 text-center"
+    >
+        <div class="flex flex-col gap-6 items-center">
+            <h1
+                class="text-white text-6xl font-black tracking-[-0.033em] drop-shadow-lg max-w-3xl"
+            >
+                Construye la Casa de tus Sueños en Chiloé Sin Complicaciones
+            </h1>
+            <h2
+                class="text-slate-200 text-lg md:text-xl font-medium leading-relaxed max-w-2xl drop-shadow-md"
+            >
+                Arquitectura prefabricada especializada adaptada al clima
+                sureño. Eficiencia térmica, maderas autóctonas y montaje rápido.
+            </h2>
+            <div class="flex flex-col sm:flex-row gap-4 mt-4">
+                <a
+                    href="https://wa.me/message/RGSUUA7B2EKUI1"
+                    target="_blank"
+                    class="group flex cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-12 px-6 bg-transparent border-2 border-white hover:bg-white text-white hover:text-slate-900 text-base font-bold leading-normal transition-colors hover:scale-105 shadow-xl"
+                >
+                    <img
+                        src={whatsappIcon.src}
+                        alt="WhatsApp"
+                        class="w-5 h-5 object-contain hover:scale-110 transition-transform group-hover:brightness-0"
+                    />
+                    <span class="truncate">Contactar por WhatsApp</span>
+                </a>
+                <button
+                    class="flex cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-12 px-6 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white text-base font-bold leading-normal transition-transform hover:scale-105"
+                >
+                    <span class="truncate">Vea nuestros modelos</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,180 @@
+---
+import logo from "@assets/logo.png";
+---
+
+<header
+    id="navbar-header"
+    class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex items-center justify-between border border-slate-200 dark:border-slate-800 bg-surface-light/90 dark:bg-background-dark/90 backdrop-blur-md px-6 py-4 md:px-10 w-[95%] md:w-[80%] rounded-2xl shadow-lg transition-transform duration-300 ease-in-out"
+>
+    <script>
+        let lastScrollYNavbar = window.scrollY;
+        const navbar = document.getElementById("navbar-header");
+        const navMenuButton = document.getElementById("nav-menu-button");
+        const navMobileMenu = document.getElementById("nav-mobile-menu");
+        const navMobileLinks = document.querySelectorAll("#nav-mobile-menu a");
+        const navMenuIconLines = document.querySelectorAll(
+            "#nav-menu-button .menu-line",
+        );
+
+        window.addEventListener("scroll", () => {
+            if (!navbar) return;
+            const currentScrollY = window.scrollY;
+
+            if (currentScrollY > lastScrollYNavbar && currentScrollY > 50) {
+                navbar.classList.add("-translate-y-[150%]");
+                if (navMobileMenu) {
+                    navMobileMenu.classList.remove(
+                        "opacity-100",
+                        "translate-y-0",
+                        "pointer-events-auto",
+                    );
+                    navMobileMenu.classList.add(
+                        "opacity-0",
+                        "-translate-y-2",
+                        "pointer-events-none",
+                    );
+                    navMenuIconLines.forEach((line) =>
+                        line.classList.remove("open"),
+                    );
+                }
+            } else {
+                navbar.classList.remove("-translate-y-[150%]");
+            }
+            lastScrollYNavbar = currentScrollY;
+        });
+
+        if (navMenuButton && navMobileMenu) {
+            navMenuButton.addEventListener("click", () => {
+                const isOpen = navMobileMenu.classList.contains("opacity-100");
+                if (isOpen) {
+                    navMobileMenu.classList.remove(
+                        "opacity-100",
+                        "translate-y-0",
+                        "pointer-events-auto",
+                    );
+                    navMobileMenu.classList.add(
+                        "opacity-0",
+                        "-translate-y-2",
+                        "pointer-events-none",
+                    );
+                    navMenuIconLines.forEach((line) =>
+                        line.classList.remove("open"),
+                    );
+                } else {
+                    navMobileMenu.classList.remove(
+                        "opacity-0",
+                        "-translate-y-2",
+                        "pointer-events-none",
+                    );
+                    navMobileMenu.classList.add(
+                        "opacity-100",
+                        "translate-y-0",
+                        "pointer-events-auto",
+                    );
+                    navMenuIconLines.forEach((line) =>
+                        line.classList.add("open"),
+                    );
+                }
+            });
+
+            navMobileLinks.forEach((link) => {
+                link.addEventListener("click", () => {
+                    navMobileMenu.classList.remove(
+                        "opacity-100",
+                        "translate-y-0",
+                        "pointer-events-auto",
+                    );
+                    navMobileMenu.classList.add(
+                        "opacity-0",
+                        "-translate-y-2",
+                        "pointer-events-none",
+                    );
+                    navMenuIconLines.forEach((line) =>
+                        line.classList.remove("open"),
+                    );
+                });
+            });
+        }
+    </script>
+    <style>
+        .menu-line {
+            transition: all 0.3s ease-in-out;
+            transform-origin: center;
+        }
+        .menu-line.open:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+        .menu-line.open:nth-child(2) {
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+        .menu-line.open:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+    </style>
+    <div class="flex items-center gap-4">
+        <img src={logo.src} alt="Haciendas Chiloé Logo" class="h-16 w-auto" />
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button
+        id="nav-menu-button"
+        class="md:hidden text-slate-900 dark:text-white p-2 focus:outline-none"
+    >
+        <div class="w-5 h-4 flex flex-col justify-between">
+            <span class="menu-line w-full h-0.5 bg-current rounded-full"></span>
+            <span class="menu-line w-full h-0.5 bg-current rounded-full"></span>
+            <span class="menu-line w-full h-0.5 bg-current rounded-full"></span>
+        </div>
+    </button>
+
+    <!-- Desktop Menu -->
+    <nav class="hidden md:flex items-center gap-6">
+        <a href="#challenges" class="text-sm hover:text-primary">Desafíos</a>
+        <a href="#solution" class="text-sm hover:text-primary">Solución</a>
+        <a href="#process" class="text-sm hover:text-primary">Proceso</a>
+        <a href="#testimonials" class="text-sm hover:text-primary"
+            >Testimonios</a
+        >
+        <a href="/#galeria" class="text-sm hover:text-primary">Galería</a>
+        <a
+            href="#contact"
+            class="h-10 px-4 border border-black rounded-lg bg-white font-bold text-slate-900 hover:border-primary hover:bg-primary/90 transition-all duration-300 ease-in-out flex items-center"
+        >
+            Cotizar
+        </a>
+    </nav>
+
+    <!-- Mobile Menu Dropdown -->
+    <div
+        id="nav-mobile-menu"
+        class="absolute top-[calc(100%+0.5rem)] left-0 w-full bg-white dark:bg-background-dark border border-slate-200 dark:border-slate-800 shadow-xl rounded-2xl p-4 flex flex-col gap-4 md:hidden opacity-0 -translate-y-2 pointer-events-none transition-all duration-300 ease-in-out"
+    >
+        <a
+            class="text-slate-700 dark:text-slate-300 hover:text-primary text-base font-medium py-2 border-b border-slate-100 dark:border-slate-800"
+            href="#challenges">Desafíos</a
+        >
+        <a
+            class="text-slate-700 dark:text-slate-300 hover:text-primary text-base font-medium py-2 border-b border-slate-100 dark:border-slate-800"
+            href="#solution">Solución</a
+        >
+        <a
+            class="text-slate-700 dark:text-slate-300 hover:text-primary text-base font-medium py-2 border-b border-slate-100 dark:border-slate-800"
+            href="#process">Proceso</a
+        >
+        <a
+            class="text-slate-700 dark:text-slate-300 hover:text-primary text-base font-medium py-2 border-b border-slate-100 dark:border-slate-800"
+            href="#testimonials">Testimonios</a
+        >
+        <a
+            class="text-slate-700 dark:text-slate-300 hover:text-primary text-base font-medium py-2 border-b border-slate-100 dark:border-slate-800"
+            href="/#galeria">Galería</a
+        >
+        <a
+            href="#contact"
+            class="w-full h-12 border border-black rounded-lg bg-white font-bold hover:text-white hover:border-primary hover:bg-primary/90 transition-all duration-300 ease-in-out flex items-center justify-center"
+        >
+            Cotizar
+        </a>
+    </div>
+</header>

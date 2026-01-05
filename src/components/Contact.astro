@@ -1,0 +1,396 @@
+---
+import whatsappIcon from "@assets/whatsapp.png";
+---
+
+<div
+    id="contact"
+    class="w-full bg-white py-20 px-4 md:px-10 flex justify-center dark:bg-background-dark"
+>
+    <div
+        class="layout-content-container flex flex-col md:flex-row max-w-[960px] w-full gap-10"
+    >
+        <!-- Contact Info / WhatsApp -->
+        <div class="flex-1 flex flex-col gap-6">
+            <h2 class="text-slate-900 dark:text-white text-3xl font-bold">
+                Comienza Tu Proyecto
+            </h2>
+            <p class="text-slate-600 dark:text-slate-400">
+                ¿Listo para hablar de la casa de tus sueños? Estamos disponibles
+                de Lunes a Viernes, 9:00 - 18:00.
+            </p>
+            <a
+                class="flex items-center gap-4 p-4 rounded-xl bg-[#25D366]/10 border border-[#25D366]/20 hover:bg-[#25D366]/20 transition-colors group"
+                href="https://wa.me/message/RGSUUA7B2EKUI1"
+                target="_blank"
+            >
+                <div
+                    class="size-12 rounded-full bg-[#25D366] flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform"
+                >
+                    <img
+                        src={whatsappIcon.src}
+                        alt="WhatsApp"
+                        class="w-6 h-6 object-contain"
+                    />
+                </div>
+                <div class="flex flex-col">
+                    <span
+                        class="text-sm font-bold text-[#25D366] uppercase tracking-wider"
+                        >Respuesta Más Rápida</span
+                    >
+                    <span
+                        class="text-xl font-bold text-slate-900 dark:text-white"
+                        >Chat en WhatsApp</span
+                    >
+                </div>
+            </a>
+            <div class="flex flex-col gap-4 mt-4">
+                <div
+                    class="flex items-center gap-3 text-slate-600 dark:text-slate-300"
+                >
+                    <span class="material-symbols-outlined text-primary"
+                        >mail</span
+                    >
+                    <span>contacto@haciendaschiloe.cl</span>
+                </div>
+                <div
+                    class="flex items-center gap-3 text-slate-600 dark:text-slate-300"
+                >
+                    <span class="material-symbols-outlined text-primary"
+                        >location_on</span
+                    >
+                    <span>Ruta 5 Sur, Km 1180, Castro</span>
+                </div>
+            </div>
+
+            <!-- Map -->
+            <div
+                class="w-full h-48 rounded-xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-800 mt-2"
+            >
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d188339.6335384666!2d-73.805556!3d-42.472778!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x96227b94d13543b5%3A0xe536d77366a7428c!2sCastro%2C%20Los%20Lagos!5e0!3m2!1sen!2scl!4v1709665000000!5m2!1sen!2scl"
+                    width="100%"
+                    height="100%"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                >
+                </iframe>
+            </div>
+        </div>
+
+        <!-- Form -->
+        <div
+            class="flex-1 bg-white dark:bg-surface-dark p-6 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-700"
+        >
+            <!-- Success Message (Hidden by default) -->
+            <div
+                id="success-message"
+                class="hidden flex-col items-center justify-center h-full min-h-[400px] text-center gap-4 animate-fade-in"
+            >
+                <div
+                    class="size-20 rounded-full bg-green-100 flex items-center justify-center mb-4"
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="w-10 h-10 text-green-600"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-900 dark:text-white">
+                    ¡Mensaje Enviado!
+                </h3>
+                <p class="text-slate-600 dark:text-slate-400 max-w-sm">
+                    Gracias por contactarnos. Hemos recibido tu mensaje y
+                    nuestro equipo te responderá a la brevedad posible.
+                </p>
+                <button
+                    onclick="resetForm()"
+                    class="mt-6 px-6 py-2 rounded-lg border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                >
+                    Enviar otro mensaje
+                </button>
+            </div>
+
+            <form
+                id="contact-form"
+                class="flex flex-col gap-4 transition-opacity duration-300"
+            >
+                <div class="flex flex-col gap-1">
+                    <label
+                        class="text-sm font-bold text-slate-700 dark:text-slate-300"
+                        >Nombre Completo</label
+                    >
+                    <input
+                        required
+                        class="h-12 rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-4 text-slate-900 dark:text-white placeholder-slate-400 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                        placeholder="Juan Pérez"
+                        type="text"
+                        name="name"
+                    />
+                </div>
+                <div class="flex flex-col gap-1">
+                    <label
+                        class="text-sm font-bold text-slate-700 dark:text-slate-300"
+                        >Correo Electrónico</label
+                    >
+                    <input
+                        required
+                        class="h-12 rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-4 text-slate-900 dark:text-white placeholder-slate-400 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                        placeholder="juan@example.com"
+                        type="email"
+                        name="email"
+                    />
+                </div>
+                <div class="flex flex-col gap-1">
+                    <label
+                        class="text-sm font-bold text-slate-700 dark:text-slate-300"
+                        >Ubicación del Proyecto</label
+                    >
+                    <!-- Custom Animated Dropdown -->
+                    <div class="relative group" id="custom-dropdown">
+                        <input
+                            type="hidden"
+                            name="location"
+                            id="location-input"
+                            value="Castro"
+                        />
+                        <button
+                            type="button"
+                            id="dropdown-trigger"
+                            class="w-full h-12 rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent pl-4 pr-10 text-slate-900 dark:text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-left flex items-center justify-between relative"
+                        >
+                            <span id="selected-text">Castro</span>
+                            <span class="absolute right-4 pointer-events-none">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.5"
+                                    stroke="currentColor"
+                                    class="w-5 h-5 text-slate-500 transition-transform duration-300"
+                                    id="dropdown-arrow"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="m19.5 8.25-7.5 7.5-7.5-7.5"></path>
+                                </svg>
+                            </span>
+                        </button>
+
+                        <div
+                            id="dropdown-options"
+                            class="absolute top-[calc(100%+0.5rem)] left-0 w-full bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden opacity-0 invisible -translate-y-2 transition-all duration-300 ease-out z-20"
+                        >
+                            <ul class="flex flex-col">
+                                <li
+                                    class="px-4 py-3 hover:bg-primary/10 text-slate-700 dark:text-slate-300 hover:text-primary cursor-pointer transition-colors"
+                                    data-value="Castro"
+                                >
+                                    Castro
+                                </li>
+                                <li
+                                    class="px-4 py-3 hover:bg-primary/10 text-slate-700 dark:text-slate-300 hover:text-primary cursor-pointer transition-colors"
+                                    data-value="Ancud"
+                                >
+                                    Ancud
+                                </li>
+                                <li
+                                    class="px-4 py-3 hover:bg-primary/10 text-slate-700 dark:text-slate-300 hover:text-primary cursor-pointer transition-colors"
+                                    data-value="Dalcahue"
+                                >
+                                    Dalcahue
+                                </li>
+                                <li
+                                    class="px-4 py-3 hover:bg-primary/10 text-slate-700 dark:text-slate-300 hover:text-primary cursor-pointer transition-colors"
+                                    data-value="Chonchi"
+                                >
+                                    Chonchi
+                                </li>
+                                <li
+                                    class="px-4 py-3 hover:bg-primary/10 text-slate-700 dark:text-slate-300 hover:text-primary cursor-pointer transition-colors"
+                                    data-value="Otro"
+                                >
+                                    Otro
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <script>
+                        const dropdown =
+                            document.getElementById("custom-dropdown");
+                        const trigger =
+                            document.getElementById("dropdown-trigger");
+                        const optionsContainer =
+                            document.getElementById("dropdown-options");
+                        const options = document.querySelectorAll(
+                            "#dropdown-options li",
+                        );
+                        const input = document.getElementById(
+                            "location-input",
+                        ) as HTMLInputElement | null;
+                        const selectedText =
+                            document.getElementById("selected-text");
+                        const arrow = document.getElementById("dropdown-arrow");
+
+                        if (trigger && optionsContainer) {
+                            // Toggle dropdown
+                            trigger.addEventListener("click", (e) => {
+                                e.stopPropagation();
+                                const isOpen =
+                                    !optionsContainer.classList.contains(
+                                        "invisible",
+                                    );
+                                if (isOpen) {
+                                    closeDropdown();
+                                } else {
+                                    openDropdown();
+                                }
+                            });
+
+                            // Select option
+                            options.forEach((option) => {
+                                option.addEventListener("click", () => {
+                                    const value =
+                                        option.getAttribute("data-value");
+                                    const text = option.textContent;
+
+                                    if (input && selectedText) {
+                                        input.value = value || "";
+                                        selectedText.textContent = text;
+                                    }
+                                    closeDropdown();
+                                });
+                            });
+
+                            // Close on click outside
+                            document.addEventListener("click", (e) => {
+                                if (
+                                    dropdown &&
+                                    !dropdown.contains(e.target as Node)
+                                ) {
+                                    closeDropdown();
+                                }
+                            });
+
+                            function openDropdown() {
+                                optionsContainer?.classList.remove(
+                                    "invisible",
+                                    "opacity-0",
+                                    "-translate-y-2",
+                                );
+                                optionsContainer?.classList.add(
+                                    "opacity-100",
+                                    "translate-y-0",
+                                );
+                                arrow?.classList.add("rotate-180");
+                            }
+
+                            function closeDropdown() {
+                                optionsContainer?.classList.add(
+                                    "invisible",
+                                    "opacity-0",
+                                    "-translate-y-2",
+                                );
+                                optionsContainer?.classList.remove(
+                                    "opacity-100",
+                                    "translate-y-0",
+                                );
+                                arrow?.classList.remove("rotate-180");
+                            }
+                        }
+                    </script>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <label
+                        class="text-sm font-bold text-slate-700 dark:text-slate-300"
+                        >Mensaje</label
+                    >
+                    <textarea
+                        required
+                        name="message"
+                        class="rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent p-4 text-slate-900 dark:text-white placeholder-slate-400 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none"
+                        placeholder="Cuéntanos sobre tu terreno o modelo deseado..."
+                        rows="4"></textarea>
+                </div>
+                <button
+                    id="submit-btn"
+                    type="submit"
+                    class="w-full inline-flex items-center justify-center px-8 py-3 text-base font-bold text-white transition-all duration-200 bg-emerald-600 rounded-lg hover:bg-emerald-700 hover:shadow-lg hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-600 disabled:opacity-70 disabled:cursor-not-allowed group"
+                >
+                    <span>Enviar Mensaje</span>
+                    <svg
+                        id="loading-spinner"
+                        class="w-5 h-5 animate-spin hidden"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                    >
+                        <circle
+                            class="opacity-25"
+                            cx="12"
+                            cy="12"
+                            r="10"
+                            stroke="currentColor"
+                            stroke-width="4"></circle>
+                        <path
+                            class="opacity-75"
+                            fill="currentColor"
+                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                        ></path>
+                    </svg>
+                </button>
+            </form>
+
+            <script is:inline>
+                const form = document.getElementById("contact-form");
+                const successMsg = document.getElementById("success-message");
+                const submitBtn = document.getElementById("submit-btn");
+                const spinner = document.getElementById("loading-spinner");
+                const btnText = submitBtn?.querySelector("span");
+
+                form?.addEventListener("submit", (e) => {
+                    e.preventDefault();
+
+                    if (submitBtn && spinner && btnText) {
+                        submitBtn.disabled = true;
+                        spinner.classList.remove("hidden");
+                        btnText.textContent = "Enviando...";
+                    }
+
+                    // Simulate API call
+                    setTimeout(() => {
+                        form.classList.add("hidden");
+                        successMsg.classList.remove("hidden");
+                        successMsg.classList.add("flex");
+
+                        // Reset button for when form comes back
+                        if (submitBtn && spinner && btnText) {
+                            submitBtn.disabled = false;
+                            spinner.classList.add("hidden");
+                            btnText.textContent = "Enviar Mensaje";
+                        }
+
+                        form.reset();
+                    }, 2000);
+                });
+
+                window.resetForm = function () {
+                    form.classList.remove("hidden");
+                    successMsg.classList.add("hidden");
+                    successMsg.classList.remove("flex");
+                };
+            </script>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,32 @@
+---
+import Layout from "../Layout/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Challenges from "../components/Challenges.astro";
+import Solution from "../components/Solution.astro";
+import Services from "../components/Services.astro";
+import Process from "../components/Process.astro";
+import Comparison from "../components/Comparison.astro";
+import Testimonials from "../components/Testimonials.astro";
+import LandingGallery from "../components/LandingGallery.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout title="Constructora Haciendas Chiloé">
+	<div class="relative flex flex-col w-full min-h-screen overflow-x-hidden">
+		<Header />
+		<main>
+			<Hero />
+			<Challenges />
+			<Solution />
+			<Services />
+			<Process />
+			<Comparison />
+			<Testimonials />
+			<LandingGallery />
+			<Contact />
+		</main>
+		<Footer />
+	</div>
+</Layout>

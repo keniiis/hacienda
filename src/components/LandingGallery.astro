@@ -1,0 +1,91 @@
+---
+import { Image } from "astro:assets";
+import img1 from "@assets/galeria/1.jpg";
+import img2 from "@assets/galeria/2.jpg";
+import img3 from "@assets/galeria/3.jpg";
+import "glightbox/dist/css/glightbox.min.css"; // Ensure styles are available here too if not global
+
+const images = [
+    { src: img1, alt: "Casa Hualpén - Vista Exterior" },
+    { src: img2, alt: "Casa Hualpén - Interior Living" },
+    { src: img3, alt: "Casa Hualpén - Detalle Madera" },
+];
+---
+
+<section class="w-full py-16 md:py-24 bg-slate-50" id="galeria">
+    <div class="px-4 md:px-6 max-w-[1280px] mx-auto">
+        <div class="flex flex-col items-center text-center mb-12">
+            <h2
+                class="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 mb-4"
+            >
+                Nuestra Galería
+            </h2>
+            <p class="text-lg text-slate-600 max-w-2xl">
+                Conoce algunos de nuestros proyectos terminados y déjate
+                inspirar por la calidez del sur.
+            </p>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            {
+                images.map((image, index) => (
+                    <div class="group relative overflow-hidden rounded-xl shadow-lg cursor-pointer aspect-4/3">
+                        <a
+                            href={image.src.src}
+                            class="glightbox-landing block w-full h-full"
+                            data-gallery="landing-gallery"
+                        >
+                            <Image
+                                src={image.src}
+                                alt={image.alt}
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                width={600}
+                                height={450}
+                            />
+                            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center">
+                                <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/90 text-slate-900 px-4 py-2 rounded-full font-medium text-sm transform translate-y-4 group-hover:translate-y-0">
+                                    Ver Ampliada
+                                </span>
+                            </div>
+                        </a>
+                    </div>
+                ))
+            }
+        </div>
+
+        <!-- View More Button -->
+        <div class="flex justify-center">
+            <a
+                href="/galeria"
+                class="inline-flex items-center justify-center px-8 py-3 text-base font-bold text-white transition-all duration-200 bg-emerald-600 rounded-lg hover:bg-emerald-700 hover:shadow-lg hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-600"
+            >
+                Ver Galería Completa
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-5 h-5 ml-2"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    ><line x1="5" y1="12" x2="19" y2="12"></line><polyline
+                        points="12 5 19 12 12 19"></polyline></svg
+                >
+            </a>
+        </div>
+    </div>
+</section>
+
+<script>
+    import GLightbox from "glightbox";
+
+    const lightbox = GLightbox({
+        selector: ".glightbox-landing",
+        touchNavigation: true,
+        loop: true,
+        zoomable: true,
+        closeOnOutsideClick: true,
+    });
+</script>

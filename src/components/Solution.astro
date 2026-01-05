@@ -1,0 +1,75 @@
+---
+import woodTexture from "@assets/wood.png";
+---
+
+<div
+    class="w-full py-16 px-4 md:px-10 flex justify-center bg-background-light dark:bg-surface-dark"
+    id="solution"
+>
+    <div class="layout-content-container flex flex-col max-w-[960px] w-full">
+        <div class="flex flex-col md:flex-row gap-10 items-center">
+            <div
+                class="w-full md:w-1/2 aspect-video md:aspect-square relative rounded-2xl overflow-hidden shadow-xl group"
+            >
+                <div
+                    class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                    style={`background-image: url(${woodTexture.src});`}
+                >
+                </div>
+            </div>
+
+            <div class="w-full md:w-1/2 flex flex-col gap-6">
+                <div class="flex flex-col gap-3">
+                    <h2
+                        class="text-slate-900 dark:text-white text-3xl md:text-4xl font-black leading-tight tracking-tight"
+                    >
+                        Nuestra Solución: Ingeniería para el Archipiélago
+                    </h2>
+                    <p
+                        class="text-slate-600 dark:text-slate-300 text-base md:text-lg leading-relaxed"
+                    >
+                        Combinamos experiencia local con técnicas modernas de
+                        prefabricación. Nuestras casas honran la estética de
+                        Chiloé—usando pino y tejuelas de alerce—mientras
+                        entregan un rendimiento térmico superior (paneles SIP) y
+                        rapidez.
+                    </p>
+                </div>
+                <div class="flex flex-col gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary"
+                            >check_circle</span
+                        >
+                        <span
+                            class="text-slate-700 dark:text-slate-200 font-medium"
+                            >Tecnología de Paneles SIP (Alto Aislamiento)</span
+                        >
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary"
+                            >check_circle</span
+                        >
+                        <span
+                            class="text-slate-700 dark:text-slate-200 font-medium"
+                            >Terminaciones en Madera Nativa (Lenga, Ciprés)</span
+                        >
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary"
+                            >check_circle</span
+                        >
+                        <span
+                            class="text-slate-700 dark:text-slate-200 font-medium"
+                            >Estructura Antisísmica</span
+                        >
+                    </div>
+                </div>
+                <button
+                    class="w-full md:w-auto inline-flex items-center justify-center px-8 py-3 text-base font-bold text-white transition-all duration-200 bg-emerald-600 rounded-lg hover:bg-emerald-700 hover:shadow-lg hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-600 mt-2"
+                >
+                    Conoce nuestra Tecnología
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
